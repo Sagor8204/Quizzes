@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Back Home</a>
+            <a class="pill" href="{% url 'login' %}">Login</a>
+        </div>
+    </header>
+
+    <div class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow">Create Account</p>
+            <h2 style="margin-top: 0.35rem;">Register once, then take quizzes and save results.</h2>
+            <p style="margin-top: 0.8rem;">
+                This project uses Django authentication, so the same account will work across quiz attempts,
+                scoring, comments, and voting.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Register</button>
+            </form>
+
+            <div class="inline-links">
+                <a class="pill secondary" href="{% url 'login' %}">Already Have An Account</a>
+                <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Browse First</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

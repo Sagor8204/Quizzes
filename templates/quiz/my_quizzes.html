@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}My Quizzes{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Home</a>
+            <a class="pill" href="{% url 'quiz:quiz-create' %}">Create Quiz</a>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="flash-list">
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="hero-card">
+        <div class="hero-grid">
+            <div>
+                <p class="eyebrow">Creator Dashboard</p>
+                <h1>Manage the quizzes you own.</h1>
+                <p>
+                    Normal users can create quizzes, but new or edited quizzes stay unpublished until an admin reviews them.
+                    Staff users can still publish through the admin panel.
+                </p>
+                <div class="inline-links">
+                    <a class="pill" href="{% url 'quiz:quiz-create' %}">Create New Quiz</a>
+                    <a class="pill secondary" href="/admin/">Open Admin</a>
+                </div>
+            </div>
+
+            <aside class="stats-card">
+                <p class="eyebrow">Your Total</p>
+                <strong>{{ quizzes|length }}</strong>
+                <p>Quiz draft{{ quizzes|length|pluralize }} or published item{{ quizzes|length|pluralize }} in your account.</p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 1.5rem;">
+        <div class="meta-row" style="justify-content: space-between; margin-bottom: 1rem;">
+            <div>
+                <p class="eyebrow">Ownership</p>
+                <h2>My Quizzes</h2>
+            </div>
+            <span class="chip muted-chip">{{ user.username }}</span>
+        </div>
+
+        {% if quizzes %}
+            <div class="grid">
+                {% for quiz in quizzes %}
+                    <article class="quiz-card">
+                        <div class="quiz-meta">
+                            {% if quiz.is_published %}
+                                <span class="chip">Published</span>
+                            {% else %}
+                                <span class="chip muted-chip">Pending Admin Approval</span>
+                            {% endif %}
+                            <span class="chip muted-chip">{{ quiz.pass_percentage }}% to pass</span>
+                        </div>
+                        <h3>{{ quiz.title }}</h3>
+                        <p>{{ quiz.description|default:"No description added yet." }}</p>
+                        <div class="meta-row">
+                            <span class="chip muted-chip">{{ quiz.questions.count }} question{{ quiz.questions.count|pluralize }}</span>
+                            <span class="chip muted-chip">Updated {{ quiz.updated_at|date:"M d, Y" }}</span>
+                        </div>
+                        <div class="inline-links" style="margin-top: auto;">
+                            <a class="pill secondary" href="{% url 'quiz:quiz-update' quiz.slug %}">Edit</a>
+                            <a class="pill secondary" href="{% url 'quiz:quiz-delete' quiz.slug %}">Delete</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p class="eyebrow">No Quizzes Yet</p>
+                <h3 style="margin-top: 0.35rem;">You have not created any quiz drafts.</h3>
+                <p style="margin-top: 0.55rem;">Start with a title, description, and pass percentage. Admin can publish it later.</p>
+                <div class="inline-links">
+                    <a class="pill" href="{% url 'quiz:quiz-create' %}">Create Your First Quiz</a>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

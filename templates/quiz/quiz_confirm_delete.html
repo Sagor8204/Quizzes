@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Quiz{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:my-quizzes' %}">My Quizzes</a>
+        </div>
+    </header>
+
+    <div class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow">Danger Zone</p>
+            <h2 style="margin-top: 0.35rem;">Delete "{{ quiz.title }}"?</h2>
+            <p style="margin-top: 0.8rem;">
+                This removes the quiz and any related questions, choices, comments, votes, and stored results.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit">Delete Quiz</button>
+            </form>
+
+            <div class="inline-links">
+                <a class="pill secondary" href="{% url 'quiz:my-quizzes' %}">Cancel</a>
+                <a class="pill secondary" href="{% url 'quiz:quiz-update' quiz.slug %}">Edit Instead</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

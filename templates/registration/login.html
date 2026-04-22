@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Back Home</a>
+            <a class="pill" href="{% url 'quiz:signup' %}">Register</a>
+        </div>
+    </header>
+
+    <div class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow">Welcome Back</p>
+            <h2 style="margin-top: 0.35rem;">Sign in to continue your quiz progress.</h2>
+            <p style="margin-top: 0.8rem;">
+                Use your account to take quizzes, save results, and participate in comment threads.
+            </p>
+
+            {% if form.errors %}
+                <div class="flash" style="margin-top: 1.2rem; background: rgba(204, 90, 47, 0.12); color: var(--accent-dark); border-color: rgba(204, 90, 47, 0.2);">
+                    Your username and password did not match. Please try again.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Sign In</button>
+            </form>
+
+            <div class="inline-links">
+                <a class="pill secondary" href="{% url 'quiz:signup' %}">Create Account</a>
+                <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Browse Quizzes</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

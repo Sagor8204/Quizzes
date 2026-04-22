@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:my-quizzes' %}">My Quizzes</a>
+            <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Home</a>
+        </div>
+    </header>
+
+    <div class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow">Creator Tools</p>
+            <h2 style="margin-top: 0.35rem;">{{ page_heading }}</h2>
+            <p style="margin-top: 0.8rem;">
+                {% if quiz %}
+                    Editing a user-created quiz will move it back into admin review unless you are staff.
+                {% else %}
+                    Every new quiz starts as an unpublished draft so an admin can review it before public release.
+                {% endif %}
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">{{ submit_label }}</button>
+            </form>
+
+            <div class="inline-links">
+                <a class="pill secondary" href="{% url 'quiz:my-quizzes' %}">Back To Dashboard</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

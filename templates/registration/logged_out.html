@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Signed Out{% endblock %}
+
+{% block page %}
+<div class="site-shell">
+    <header class="site-header">
+        <a class="brand" href="{% url 'quiz:quiz-list' %}">
+            <span class="brand-mark">Q</span>
+            <span>Quiz Foundry</span>
+        </a>
+        <div class="header-links">
+            <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Back Home</a>
+            <a class="pill" href="{% url 'login' %}">Login Again</a>
+        </div>
+    </header>
+
+    <div class="auth-wrap">
+        <section class="auth-card">
+            <p class="eyebrow">Signed Out</p>
+            <h2 style="margin-top: 0.35rem;">Your session has been closed.</h2>
+            <p style="margin-top: 0.8rem;">
+                You have safely logged out of the quiz site. Sign back in whenever you want to continue
+                taking quizzes, reviewing results, or joining discussions.
+            </p>
+
+            <div class="inline-links">
+                <a class="pill" href="{% url 'login' %}">Sign In Again</a>
+                <a class="pill secondary" href="{% url 'quiz:quiz-list' %}">Browse Public Quizzes</a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
